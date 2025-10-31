@@ -1,0 +1,15 @@
+Abrir con Visual Studio Code:
+
+1 Descomprimir el archivo: Raton_y_Queso.zip
+2 Abrir el Visual Studio Code
+3 Abrir la Carpeta: Raton_y_Queso
+4 Abrir el archivo index.html
+5 Ejecutar el archivo: index.html con la extension Live Server
+6 Deberia abrirse el navegador con la pagina web ejecutada
+
+Abrir sin Visual Studio Code:
+
+1 Descomprimir el archivo: Raton_y_Queso.zip
+2 Abrir la carpeta: Raton_y_Queso
+3 Ejecutar el archivo: index.html
+4 Deberia abrirse el navegador con la pagina web ejecutada
