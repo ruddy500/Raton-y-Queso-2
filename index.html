@@ -3,11 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Ratón y Queso — Laberinto</title>
+  <title>Ratón y Queso</title>
 
-  <!-- Tipografía: reemplaza o añade tu webfont si lo deseas -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -15,69 +14,75 @@
   <main class="app" id="app">
     <header class="topbar" role="banner">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">🧀</div>
         <h1 class="title">Ratón y Queso</h1>
-        <p class="subtitle">Un queso al final del camino</p>
+        <p class="subtitle blink-text">Ratón y Queso</p>
       </div>
 
       <div class="controls" role="region" aria-label="Controles del juego">
         <label class="control-group">
-          <span class="label-text">Dificultad :</span>
-          <select id="selDifficulty" class="select">
-            <option class="option" value="easy">Fácil</option>
-            <option class="option" value="normal" selected>Normal</option>
-            <option class="option" value="hard">Difícil</option>
+          <span class="label-text">DIFICULTAD:</span>
+          <select id="selDifficulty" class="select retro-input">
+            <option class="option" value="facil">FACIL</option>
+            <option class="option" value="normal" selected>NORMAL</option>
+            <option class="option" value="dificil">DIFICIL</option>
           </select>
         </label>
 
         <div class="actions">
-          <button id="btnAstar" class="btn btn-primary" title="Iniciar con A*">Play A*</button>
-          <button id="btnBfs" class="btn btn-bfs" title="Iniciar con BFS">Play Búsqueda primero en anchura</button>
+          <button id="btnAstar" class="btn btn-astar" title="Iniciar con A*">Jugar A*</button>
+          <button id="btnBfs" class="btn btn-bfs" title="Iniciar con BFS">Jugar Busqueda Anchura</button>
           
-          <button id="btnNew" class="btn btn-ghost" title="Nuevo laberinto">Nuevo Laberinto</button>
-          <button id="btnPause" class="btn btn-ghost" title="Pausar">Pausa</button>
-          <button id="btnReset" class="btn btn-ghost" title="Reiniciar">Reiniciar</button>
+          <button id="btnNew" class="btn btn-ghost" title="Nuevo laberinto">NUEVO</button>
+          <button id="btnPause" class="btn btn-ghost" title="Pausar">PAUSA</button>
+          <button id="btnReset" class="btn btn-danger" title="Reiniciar">RESET</button>
         </div>
       </div>
     </header>
 
     <section class="content" role="main">
-      <div class="canvas-wrap" aria-live="polite">
+      <div class="canvas-wrap retro-panel" aria-live="polite">
         <canvas id="game" width="800" height="600" role="img" aria-label="Lienzo del juego Ratón y Queso"></canvas>
         <div class="hud">
           <div class="chip">Nivel <strong id="statLevel">1</strong></div>
-          <div class="chip">Tamaño <strong id="statSize">21×15</strong></div>
+          <div class="chip">Laberinto <strong id="statSize">21×15</strong></div>
         </div>
       </div>
 
-      <aside class="sidebar" role="complementary" aria-labelledby="statsTitle">
-        <h2 id="statsTitle">Estadísticas</h2>
+      <aside class="sidebar retro-panel" role="complementary" aria-labelledby="statsTitle">
+        <h2 id="statsTitle">ESTADISTICAS</h2>
         <ul class="stats" aria-live="polite">
-          <li>Pasos: <strong id="statSteps">0</strong></li>
-          <li>Tiempo: <strong id="statTime">00:00</strong></li>
-          
-          <li>Dificultad: <strong id="statDifficulty">Normal</strong></li>
+          <li><span>PASOS:</span> <strong id="statSteps" class="stat-val">0</strong></li>
+          <li><span>TIEMPO:</span> <strong id="statTime" class="stat-val">00:00</strong></li>
         </ul>
 
-        
-
-        
+        <!-- <div class="dpad-container">
+          <h3>JOYSTICK</h3>
+          <div class="dpad">
+            <div class="row">
+              <button class="dpad-btn" data-dir="arriba">▲</button>
+            </div>
+            <div class="row">
+              <button class="dpad-btn" data-dir="izquierda">◀</button>
+              <button class="dpad-btn dpad-center">●</button>
+              <button class="dpad-btn" data-dir="derecha">▶</button>
+            </div>
+            <div class="row">
+              <button class="dpad-btn" data-dir="abajo">▼</button>
+            </div>
+          </div>
+        </div> -->
       </aside>
     </section>
 
     <div id="modalSuccess" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-card">
-        <div class="modal-icon" aria-hidden="true">🧀</div>
-        <h3 id="modalTitle">¡Éxito!</h3>
-        <p id="modalText">El ratón encontró el queso</p>
+      <div class="modal-card retro-box">
+        <h3 id="modalTitle" class="blink-text">STAGE CLEAR!</h3>
+        <p id="modalText">YOU GOT THE CHEESE</p>
         <div class="modal-actions">
-          <button class="btn btn-primary" id="btnContinue">Continuar</button>
-          <button class="btn btn-ghost" id="btnCloseModal">Cerrar</button>
+          <button class="btn btn-astar" id="btnContinue">NEXT STAGE</button>
         </div>
       </div>
     </div>
-
-    
   </main>
 
   <script src="script.js"></script>
